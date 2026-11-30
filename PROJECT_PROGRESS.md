@@ -1,34 +1,36 @@
 # AF-EtMart Backend Progress
 
 ## Current milestone
-Milestone 1: Backend foundation (in progress)
+Milestone 2: Database architecture (not started)
 
-## Completed
-- Git ignore rules for dependencies and environment files
-- Environment validation
-- PostgreSQL connection pool
-- Local development and test databases
-- Centralized error handling
-- Express app with request IDs and health check
-
-## Pending (Milestone 1)
+## Completed: Milestone 1, backend foundation
+- Git ignore rules and environment validation
+- PostgreSQL connection pool and local databases
+- Express app, request IDs and health check
+- Centralized error handling and request validation
+- Security headers (helmet)
 - Server startup and graceful shutdown
-- Request validation
-- Security headers (helmet awaiting approval)
-- Basic tests
+- Automated tests (`npm test` in `server/`)
 
 ## Decisions
 - Node.js with ES modules, Express, pg, Zod
 - Environment files loaded with Node's `--env-file`
 - Application database role is not a superuser
+- Tests use Node's built-in `node:test` and `fetch`
 - Commit and push after every milestone
 
-## Actual test results (manual, 2026-11-30)
-- Valid environment loads; invalid values rejected: passed
-- Database connection as non-superuser: passed
-- Error responses 404, 500, 409, 400, 413: passed
-- Health check 200, simulated outage 503, unknown route 404: passed
-- Automated tests: none yet
+## Actual test results (2026-11-30)
+- `npm test`: 11 passed, 0 failed
+- `npm audit`: 0 vulnerabilities
+- Manual: database connection, health check and SIGTERM shutdown passed
+
+## Not yet covered
+- Automated tests against the real test database
+- Automated test of startup and shutdown
+- CORS and rate limiting (to be added with later milestones)
+
+## Pending
+- Milestones 2 to 5
 
 ## Next task
-Server startup and graceful shutdown
+Review and finalize the database schema

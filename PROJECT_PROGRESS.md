@@ -41,3 +41,8 @@ Review and finalize the database schema
 - Done: migration runner, migrations 0001 (users, tokens, addresses) and 0002 (seller applications, stores).
 - Test result: type check passed; 28 tests passed, 0 failed.
 - Next: categories, products and product images.
+
+## Update 2026-12-01
+- Done: migrations 0003-0006 (catalog, carts, orders, audit logs); 15 tables.
+- Test result: type check and all tests passed.
+- Next: seed data, then Milestone 3.

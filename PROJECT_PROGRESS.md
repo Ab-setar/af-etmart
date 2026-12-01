@@ -1,7 +1,7 @@
 # AF-EtMart Backend Progress
 
 ## Current milestone
-Milestone 2: Database architecture (in progress)
+Milestone 3: Authentication (not started)
 
 ## Completed: Milestone 1, backend foundation
 - Git ignore rules and environment validation
@@ -46,3 +46,8 @@ Review and finalize the database schema
 - Done: migrations 0003-0006 (catalog, carts, orders, audit logs); 15 tables.
 - Test result: type check and all tests passed.
 - Next: seed data, then Milestone 3.
+
+## Update 2026-12-01
+- Milestone 2 complete: 15 tables, migration runner, safe seed data.
+- Test result: type check and all tests passed; seed run twice.
+- Next: Milestone 3, authentication.

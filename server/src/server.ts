@@ -1,6 +1,6 @@
-import { createApp } from './app.js';
-import { loadEnv } from './config/env.js';
-import { createPool } from './db/pool.js';
+import { createApp } from './app.ts';
+import { loadEnv } from './config/env.ts';
+import { createPool } from './db/pool.ts';
 
 const SHUTDOWN_TIMEOUT_MS = 10_000;
 
@@ -19,7 +19,7 @@ const server = app.listen(config.port, (error) => {
 
 let isShuttingDown = false;
 
-function shutdown(reason, exitCode) {
+function shutdown(reason: string, exitCode: number): void {
   if (isShuttingDown) return;
   isShuttingDown = true;
   console.log(`${reason}: shutting down`);
@@ -37,7 +37,7 @@ function shutdown(reason, exitCode) {
       console.log('Shutdown complete');
       process.exit(exitCode);
     } catch (error) {
-      console.error(`Error during shutdown: ${error.message}`);
+      console.error('Error during shutdown:', error);
       process.exit(1);
     }
   });

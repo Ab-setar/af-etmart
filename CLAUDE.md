@@ -14,7 +14,7 @@ Environment setup. No application code exists yet. Do not start implementation u
 
 ## Technology
 
-React + Vite, JavaScript, Tailwind CSS, Node.js + Express, PostgreSQL, JWT authentication, Git and GitHub.
+React + Vite, JavaScript (frontend), Tailwind CSS, TypeScript (backend), Node.js + Express, PostgreSQL, JWT authentication, Git and GitHub.
 
 ## Planned layout (not yet created)
 

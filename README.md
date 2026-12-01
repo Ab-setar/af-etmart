@@ -4,7 +4,7 @@ A planned multi-vendor e-commerce marketplace for Ethiopia, serving customers, s
 
 **Status:** planning. No application code has been written yet.
 
-**Planned stack:** React, Vite, JavaScript, Tailwind CSS, Node.js, Express, PostgreSQL, JWT.
+**Planned stack:** React, Vite, JavaScript (frontend), Tailwind CSS, TypeScript (backend), Node.js, Express, PostgreSQL, JWT.
 
 ## Documentation
 

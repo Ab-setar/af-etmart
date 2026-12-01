@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { loadEnv } from '../src/config/env.js';
+import { loadEnv } from '../src/config/env.ts';
 
 test('loads a valid environment with defaults', () => {
   const config = loadEnv({ DATABASE_URL: 'postgresql://u:p@localhost:5432/db' });
@@ -15,10 +15,11 @@ test('rejects invalid values without revealing them', () => {
 
   assert.throws(
     () => loadEnv(source),
-    (error) => {
-      assert.match(error.message, /PORT/);
-      assert.match(error.message, /DATABASE_URL/);
-      assert.doesNotMatch(error.message, /hunter2/);
+    (error: unknown) => {
+      const message = String(error);
+      assert.match(message, /PORT/);
+      assert.match(message, /DATABASE_URL/);
+      assert.doesNotMatch(message, /hunter2/);
       return true;
     },
   );

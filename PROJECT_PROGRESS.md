@@ -1,7 +1,7 @@
 # AF-EtMart Backend Progress
 
 ## Current milestone
-Milestone 2: Database architecture (not started)
+Milestone 2: Database architecture (in progress)
 
 ## Completed: Milestone 1, backend foundation
 - Git ignore rules and environment validation
@@ -34,3 +34,10 @@ Milestone 2: Database architecture (not started)
 
 ## Next task
 Review and finalize the database schema
+
+## Update 2026-12-01 (Milestone 2 checkpoint)
+- Decision: backend converted to TypeScript; Node runs .ts files and `tsc` checks types.
+- Decision: schema recommendations approved; own SQL migration runner; node:test.
+- Done: migration runner, migrations 0001 (users, tokens, addresses) and 0002 (seller applications, stores).
+- Test result: type check passed; 28 tests passed, 0 failed.
+- Next: categories, products and product images.

@@ -14,7 +14,7 @@ const envSchema = z.object({
   DB_POOL_MAX: z.coerce.number().int().min(1).max(50).default(10),
 });
 
-export function loadEnv(source = process.env) {
+export function loadEnv(source: Record<string, string | undefined> = process.env) {
   const result = envSchema.safeParse(source);
 
   if (!result.success) {
@@ -35,3 +35,5 @@ export function loadEnv(source = process.env) {
     dbPoolMax: env.DB_POOL_MAX,
   });
 }
+
+export type Config = ReturnType<typeof loadEnv>;

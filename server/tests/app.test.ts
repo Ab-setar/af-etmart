@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createApp } from '../src/app.js';
-import { jsonPost, request, silentLogger } from './helpers.js';
+import { createApp } from '../src/app.ts';
+import type { Queryable } from '../src/db/pool.ts';
+import { jsonPost, request, silentLogger } from './helpers.ts';
 
-const workingPool = { query: async () => ({ rows: [] }) };
-const brokenPool = {
+const workingPool: Queryable = { query: async () => ({ rows: [] }) };
+const brokenPool: Queryable = {
   query: async () => {
     throw new Error('simulated outage');
   },

@@ -1,8 +1,15 @@
 import pg from 'pg';
+import type { Config } from '../config/env.ts';
+import type { Logger } from '../lib/logger.ts';
 
 const { Pool } = pg;
 
-export function createPool(config, logger = console) {
+// The smallest interface the health check needs, so tests can use a fake.
+export interface Queryable {
+  query(sql: string): Promise<unknown>;
+}
+
+export function createPool(config: Config, logger: Logger = console) {
   const pool = new Pool({
     connectionString: config.databaseUrl,
     ssl: config.databaseSsl ? { rejectUnauthorized: true } : false,
@@ -21,6 +28,6 @@ export function createPool(config, logger = console) {
   return pool;
 }
 
-export async function checkDatabase(pool) {
+export async function checkDatabase(pool: Queryable): Promise<void> {
   await pool.query('SELECT 1');
 }

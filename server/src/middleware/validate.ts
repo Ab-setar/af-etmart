@@ -1,11 +1,15 @@
-import { validationError } from '../lib/errors.js';
+import type { RequestHandler } from 'express';
+import type { ZodType } from 'zod';
+import { validationError } from '../lib/errors.ts';
 
-const PARTS = ['params', 'query', 'body'];
+const PARTS = ['params', 'query', 'body'] as const;
 
-export function validate(schemas) {
+type Part = (typeof PARTS)[number];
+
+export function validate(schemas: Partial<Record<Part, ZodType>>): RequestHandler {
   return function validateRequest(req, res, next) {
-    const validated = {};
-    const details = [];
+    const validated: Partial<Record<Part, unknown>> = {};
+    const details: { field: string; message: string }[] = [];
 
     for (const part of PARTS) {
       const schema = schemas[part];
@@ -25,11 +29,14 @@ export function validate(schemas) {
       }
     }
 
-    if (details.length > 0) return next(validationError(details));
+    if (details.length > 0) {
+      next(validationError(details));
+      return;
+    }
 
     // Controllers read only from req.validated.
     // (req.query is read-only in Express 5.)
     req.validated = validated;
-    return next();
+    next();
   };
 }

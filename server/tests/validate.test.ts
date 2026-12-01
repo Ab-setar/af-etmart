@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import express from 'express';
 import { z } from 'zod';
-import { createErrorHandler } from '../src/middleware/errorHandler.js';
-import { validate } from '../src/middleware/validate.js';
-import { jsonPost, request, silentLogger } from './helpers.js';
+import { createErrorHandler } from '../src/middleware/errorHandler.ts';
+import { validate } from '../src/middleware/validate.ts';
+import { jsonPost, request, silentLogger } from './helpers.ts';
 
 const app = express();
 app.use(express.json());
@@ -14,7 +14,9 @@ app.post(
     params: z.strictObject({ id: z.coerce.number().int().positive() }),
     body: z.strictObject({ name: z.string().min(1) }),
   }),
-  (req, res) => res.json({ data: req.validated }),
+  (req, res) => {
+    res.json({ data: req.validated });
+  },
 );
 app.use(createErrorHandler(silentLogger));
 
@@ -30,5 +32,5 @@ test('unknown fields are rejected', async () => {
   const { status, body } = await request(app, '/items/5', jsonPost(input));
 
   assert.equal(status, 422);
-  assert.match(body.error.details[0].message, /role/);
+  assert.match(body.error.details?.[0]?.message ?? '', /role/);
 });

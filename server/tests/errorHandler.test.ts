@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import express from 'express';
-import { createErrorHandler } from '../src/middleware/errorHandler.js';
-import { request, silentLogger } from './helpers.js';
+import { createErrorHandler } from '../src/middleware/errorHandler.ts';
+import { request, silentLogger } from './helpers.ts';
 
-function appThatThrows(error) {
+function appThatThrows(error: Error) {
   const app = express();
   app.get('/', async () => {
     throw error;

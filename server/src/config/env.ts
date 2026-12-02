@@ -12,6 +12,9 @@ const envSchema = z.object({
     .default('false')
     .transform((value) => value === 'true'),
   DB_POOL_MAX: z.coerce.number().int().min(1).max(50).default(10),
+  JWT_ACCESS_SECRET: z.string().min(32, 'must be at least 32 characters'),
+  ACCESS_TOKEN_TTL_SECONDS: z.coerce.number().int().min(60).max(3600).default(900),
+  REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().min(1).max(90).default(30),
 });
 
 export function loadEnv(source: Record<string, string | undefined> = process.env) {
@@ -33,6 +36,9 @@ export function loadEnv(source: Record<string, string | undefined> = process.env
     databaseUrl: env.DATABASE_URL,
     databaseSsl: env.DATABASE_SSL,
     dbPoolMax: env.DB_POOL_MAX,
+    jwtAccessSecret: env.JWT_ACCESS_SECRET,
+    accessTokenTtlSeconds: env.ACCESS_TOKEN_TTL_SECONDS,
+    refreshTokenTtlDays: env.REFRESH_TOKEN_TTL_DAYS,
   });
 }
 

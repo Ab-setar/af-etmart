@@ -5,14 +5,17 @@ import type { Logger } from './lib/logger.ts';
 import { createErrorHandler } from './middleware/errorHandler.ts';
 import { routeNotFound } from './middleware/notFound.ts';
 import { requestId } from './middleware/requestId.ts';
+import { createAuthRouter } from './modules/auth/routes.ts';
+import type { AuthDependencies } from './modules/auth/service.ts';
 import { createHealthRouter } from './modules/health/routes.ts';
 
 export interface AppDependencies {
   pool: Queryable;
   logger?: Logger;
+  auth?: AuthDependencies;
 }
 
-export function createApp({ pool, logger = console }: AppDependencies) {
+export function createApp({ pool, logger = console, auth }: AppDependencies) {
   const app = express();
 
   app.disable('x-powered-by');
@@ -21,6 +24,7 @@ export function createApp({ pool, logger = console }: AppDependencies) {
   app.use(express.json({ limit: '100kb' }));
 
   app.use('/api/v1/health', createHealthRouter({ pool, logger }));
+  if (auth) app.use('/api/v1/auth', createAuthRouter(auth));
 
   // These two must stay last.
   app.use(routeNotFound);

@@ -1,7 +1,7 @@
 # AF-EtMart Backend Progress
 
 ## Current milestone
-Milestone 3: Authentication (not started)
+Milestone 4: Core modules (not started)
 
 ## Completed: Milestone 1, backend foundation
 - Git ignore rules and environment validation
@@ -56,3 +56,10 @@ Review and finalize the database schema
 - Milestone 2 complete: 15 tables, migration runner, safe seed data.
 - Test result: type check and all tests passed; seed run twice.
 - Next: Milestone 3, authentication.
+
+## Update 2026-12-02
+- Milestone 3 complete: register, login, refresh rotation with reuse detection, logout, /me, authenticate and requireRole middleware.
+- Decision: jose for JWT (HS256, 15 min); refresh tokens stored as SHA-256 hashes.
+- Test result: type check and all 54 tests passed.
+- Known gaps for Milestone 5: login rate limiting; suspended users keep a valid access token until it expires.
+- Next: Milestone 4, core modules (users, seller applications, stores, categories, products...).

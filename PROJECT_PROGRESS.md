@@ -69,3 +69,8 @@ Review and finalize the database schema
 - Test result: type check and all 62 tests passed.
 - Note: a new seller must log in or refresh to get a token with the seller role.
 - Next: Batch B, stores and categories.
+
+## Update 2026-12-02
+- Batch B done: public and seller store endpoints, admin store suspension, categories.
+- Test result: type check and all 69 tests passed.
+- Next: Batch C, products, images, search and filtering.

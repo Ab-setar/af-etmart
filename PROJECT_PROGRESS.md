@@ -74,3 +74,8 @@ Review and finalize the database schema
 - Batch B done: public and seller store endpoints, admin store suspension, categories.
 - Test result: type check and all 69 tests passed.
 - Next: Batch C, products, images, search and filtering.
+
+## Update 2026-12-02
+- Batch C done: products, images, search and filtering, admin product moderation.
+- Test result: type check and all 76 tests passed.
+- Next: Batch D, addresses and carts.

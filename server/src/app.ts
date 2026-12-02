@@ -7,11 +7,17 @@ import { routeNotFound } from './middleware/notFound.ts';
 import { requestId } from './middleware/requestId.ts';
 import { createAuthRouter } from './modules/auth/routes.ts';
 import type { AuthDependencies } from './modules/auth/service.ts';
+import { createAdminCategoriesRouter, createCategoriesRouter } from './modules/categories/routes.ts';
 import { createHealthRouter } from './modules/health/routes.ts';
 import {
   createAdminSellerApplicationsRouter,
   createSellerApplicationsRouter,
 } from './modules/sellerApplications/routes.ts';
+import {
+  createAdminStoresRouter,
+  createSellerStoreRouter,
+  createStoresRouter,
+} from './modules/stores/routes.ts';
 import { createUsersRouter } from './modules/users/routes.ts';
 
 export interface AppDependencies {
@@ -34,6 +40,11 @@ export function createApp({ pool, logger = console, auth }: AppDependencies) {
     app.use('/api/v1/users', createUsersRouter(auth));
     app.use('/api/v1/seller-applications', createSellerApplicationsRouter(auth));
     app.use('/api/v1/admin/seller-applications', createAdminSellerApplicationsRouter(auth));
+    app.use('/api/v1/stores', createStoresRouter(auth));
+    app.use('/api/v1/seller/store', createSellerStoreRouter(auth));
+    app.use('/api/v1/admin/stores', createAdminStoresRouter(auth));
+    app.use('/api/v1/categories', createCategoriesRouter(auth));
+    app.use('/api/v1/admin/categories', createAdminCategoriesRouter(auth));
   }
 
   // These two must stay last.

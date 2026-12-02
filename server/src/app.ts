@@ -8,6 +8,11 @@ import { requestId } from './middleware/requestId.ts';
 import { createAuthRouter } from './modules/auth/routes.ts';
 import type { AuthDependencies } from './modules/auth/service.ts';
 import { createHealthRouter } from './modules/health/routes.ts';
+import {
+  createAdminSellerApplicationsRouter,
+  createSellerApplicationsRouter,
+} from './modules/sellerApplications/routes.ts';
+import { createUsersRouter } from './modules/users/routes.ts';
 
 export interface AppDependencies {
   pool: Queryable;
@@ -24,7 +29,12 @@ export function createApp({ pool, logger = console, auth }: AppDependencies) {
   app.use(express.json({ limit: '100kb' }));
 
   app.use('/api/v1/health', createHealthRouter({ pool, logger }));
-  if (auth) app.use('/api/v1/auth', createAuthRouter(auth));
+  if (auth) {
+    app.use('/api/v1/auth', createAuthRouter(auth));
+    app.use('/api/v1/users', createUsersRouter(auth));
+    app.use('/api/v1/seller-applications', createSellerApplicationsRouter(auth));
+    app.use('/api/v1/admin/seller-applications', createAdminSellerApplicationsRouter(auth));
+  }
 
   // These two must stay last.
   app.use(routeNotFound);

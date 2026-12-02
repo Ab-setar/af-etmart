@@ -63,3 +63,9 @@ Review and finalize the database schema
 - Test result: type check and all 54 tests passed.
 - Known gaps for Milestone 5: login rate limiting; suspended users keep a valid access token until it expires.
 - Next: Milestone 4, core modules (users, seller applications, stores, categories, products...).
+
+## Update 2026-12-02
+- Batch A done: users profile update, seller applications, admin approval and rejection with audit logs.
+- Test result: type check and all 62 tests passed.
+- Note: a new seller must log in or refresh to get a token with the seller role.
+- Next: Batch B, stores and categories.

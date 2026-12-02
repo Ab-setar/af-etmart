@@ -51,3 +51,8 @@ Review and finalize the database schema
 - Milestone 2 complete: 15 tables, migration runner, safe seed data.
 - Test result: type check and all tests passed; seed run twice.
 - Next: Milestone 3, authentication.
+
+## Update 2026-12-02
+- Milestone 2 complete: 15 tables, migration runner, safe seed data.
+- Test result: type check and all tests passed; seed run twice.
+- Next: Milestone 3, authentication.

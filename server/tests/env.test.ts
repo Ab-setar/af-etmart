@@ -3,7 +3,10 @@ import { test } from 'node:test';
 import { loadEnv } from '../src/config/env.ts';
 
 test('loads a valid environment with defaults', () => {
-  const config = loadEnv({ DATABASE_URL: 'postgresql://u:p@localhost:5432/db' });
+  const config = loadEnv({
+    DATABASE_URL: 'postgresql://u:p@localhost:5432/db',
+    JWT_ACCESS_SECRET: 'a-fake-test-secret-of-at-least-32-characters',
+  });
 
   assert.equal(config.port, 3000);
   assert.equal(config.databaseSsl, false);

@@ -6,7 +6,7 @@ const SHUTDOWN_TIMEOUT_MS = 10_000;
 
 const config = loadEnv();
 const pool = createPool(config);
-const app = createApp({ pool });
+const app = createApp({ pool, auth: { db: pool, token: { secret: config.jwtAccessSecret, ttlSeconds: config.accessTokenTtlSeconds }, refreshTtlDays: config.refreshTokenTtlDays } });
 
 const server = app.listen(config.port, (error) => {
   if (error) {

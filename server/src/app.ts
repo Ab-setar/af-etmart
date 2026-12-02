@@ -5,8 +5,10 @@ import type { Logger } from './lib/logger.ts';
 import { createErrorHandler } from './middleware/errorHandler.ts';
 import { routeNotFound } from './middleware/notFound.ts';
 import { requestId } from './middleware/requestId.ts';
+import { createAddressesRouter } from './modules/addresses/routes.ts';
 import { createAuthRouter } from './modules/auth/routes.ts';
 import type { AuthDependencies } from './modules/auth/service.ts';
+import { createCartRouter } from './modules/cart/routes.ts';
 import { createAdminCategoriesRouter, createCategoriesRouter } from './modules/categories/routes.ts';
 import { createHealthRouter } from './modules/health/routes.ts';
 import {
@@ -43,6 +45,8 @@ export function createApp({ pool, logger = console, auth }: AppDependencies) {
   if (auth) {
     app.use('/api/v1/auth', createAuthRouter(auth));
     app.use('/api/v1/users', createUsersRouter(auth));
+    app.use('/api/v1/addresses', createAddressesRouter(auth));
+    app.use('/api/v1/cart', createCartRouter(auth));
     app.use('/api/v1/seller-applications', createSellerApplicationsRouter(auth));
     app.use('/api/v1/admin/seller-applications', createAdminSellerApplicationsRouter(auth));
     app.use('/api/v1/stores', createStoresRouter(auth));

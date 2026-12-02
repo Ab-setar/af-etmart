@@ -10,6 +10,11 @@ import type { AuthDependencies } from './modules/auth/service.ts';
 import { createAdminCategoriesRouter, createCategoriesRouter } from './modules/categories/routes.ts';
 import { createHealthRouter } from './modules/health/routes.ts';
 import {
+  createAdminProductsRouter,
+  createProductsRouter,
+  createSellerProductsRouter,
+} from './modules/products/routes.ts';
+import {
   createAdminSellerApplicationsRouter,
   createSellerApplicationsRouter,
 } from './modules/sellerApplications/routes.ts';
@@ -45,6 +50,9 @@ export function createApp({ pool, logger = console, auth }: AppDependencies) {
     app.use('/api/v1/admin/stores', createAdminStoresRouter(auth));
     app.use('/api/v1/categories', createCategoriesRouter(auth));
     app.use('/api/v1/admin/categories', createAdminCategoriesRouter(auth));
+    app.use('/api/v1/products', createProductsRouter(auth));
+    app.use('/api/v1/seller/products', createSellerProductsRouter(auth));
+    app.use('/api/v1/admin/products', createAdminProductsRouter(auth));
   }
 
   // These two must stay last.

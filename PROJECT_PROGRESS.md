@@ -79,3 +79,8 @@ Review and finalize the database schema
 - Batch C done: products, images, search and filtering, admin product moderation.
 - Test result: type check and all 76 tests passed.
 - Next: Batch D, addresses and carts.
+
+## Update 2026-12-02
+- Batch D done: addresses and carts with seller grouping, exact integer totals and stock checks.
+- Test result: type check and all 87 tests passed.
+- Next: Batch E, checkout and orders (launch city name still needed).

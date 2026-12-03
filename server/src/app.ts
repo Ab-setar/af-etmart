@@ -25,6 +25,7 @@ import {
   createSellerStoreRouter,
   createStoresRouter,
 } from './modules/stores/routes.ts';
+import { createOrdersRouter } from './modules/orders/routes.ts';
 import { createUsersRouter } from './modules/users/routes.ts';
 
 export interface AppDependencies {
@@ -47,6 +48,7 @@ export function createApp({ pool, logger = console, auth }: AppDependencies) {
     app.use('/api/v1/users', createUsersRouter(auth));
     app.use('/api/v1/addresses', createAddressesRouter(auth));
     app.use('/api/v1/cart', createCartRouter(auth));
+    app.use('/api/v1/orders', createOrdersRouter(auth));
     app.use('/api/v1/seller-applications', createSellerApplicationsRouter(auth));
     app.use('/api/v1/admin/seller-applications', createAdminSellerApplicationsRouter(auth));
     app.use('/api/v1/stores', createStoresRouter(auth));

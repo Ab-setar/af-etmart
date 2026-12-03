@@ -84,3 +84,9 @@ Review and finalize the database schema
 - Batch D done: addresses and carts with seller grouping, exact integer totals and stock checks.
 - Test result: type check and all 87 tests passed.
 - Next: Batch E, checkout and orders (launch city name still needed).
+
+## Update 2026-12-03
+- Batch E done: checkout with seller order split, snapshots, idempotency, guarded stock and COD only; customer order views.
+- Decision: delivery only in Addis Ababa for now (src/config/delivery.ts).
+- Test result: type check and all 93 tests passed, including concurrent buyers for limited stock.
+- Next: Batch F, seller fulfilment, cancellation with stock restore, admin operations.

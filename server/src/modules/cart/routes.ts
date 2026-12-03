@@ -10,7 +10,7 @@ export function createCartRouter(deps: AuthDependencies) {
   const router = Router();
   const controller = createCartController(deps);
 
-  router.use(authenticate(deps.token.secret));
+  router.use(authenticate(deps.token.secret, deps.db));
   router.get('/', controller.view);
   router.delete('/', controller.clear);
   router.post('/items', validate({ body: addItemBody }), controller.addItem);

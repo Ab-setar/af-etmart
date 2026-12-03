@@ -11,7 +11,7 @@ export function createOrdersRouter(deps: AuthDependencies) {
   const router = Router();
   const controller = createOrdersController(deps);
 
-  router.use(authenticate(deps.token.secret));
+  router.use(authenticate(deps.token.secret, deps.db));
   router.post('/', validate({ body: checkoutBody }), controller.checkout);
   router.get('/', validate({ query: listQuery }), controller.list);
   router.get('/:id', validate({ params: idParam }), controller.get);

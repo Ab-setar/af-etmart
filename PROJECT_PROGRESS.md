@@ -101,3 +101,8 @@ Review and finalize the database schema
 - Milestone 5 batch G done: CORS allow-list (CORS_ORIGINS), in-memory rate limits (login/register 20 per 15 min, refresh 60 per 15 min, general 300 per minute), TRUST_PROXY setting.
 - Test result: type check and all 103 tests passed.
 - Next: API documentation, security review, production preparation (Render, database SSL), merge into main.
+
+## Update 2026-12-03
+- Milestone 5 batch H done: access tokens now check role and status in the database on every request (suspension and role changes apply at once); docs/API.md and docs/SECURITY.md added.
+- Test result: type check and all 104 tests passed.
+- Next: batch I, production preparation (Render, database SSL, database roles), CLAUDE.md update, merge into main.

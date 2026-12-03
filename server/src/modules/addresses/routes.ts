@@ -11,7 +11,7 @@ export function createAddressesRouter(deps: AuthDependencies) {
   const router = Router();
   const controller = createAddressesController(deps);
 
-  router.use(authenticate(deps.token.secret));
+  router.use(authenticate(deps.token.secret, deps.db));
   router.get('/', controller.list);
   router.post('/', validate({ body: createAddressBody }), controller.create);
   router.patch('/:id', validate({ params: idParam, body: updateAddressBody }), controller.update);

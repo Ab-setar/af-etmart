@@ -9,7 +9,7 @@ export function createUsersRouter(deps: AuthDependencies) {
   const router = Router();
   const controller = createUsersController(deps);
 
-  router.use(authenticate(deps.token.secret));
+  router.use(authenticate(deps.token.secret, deps.db));
   router.patch('/me', validate({ body: updateProfileBody }), controller.updateMe);
 
   return router;

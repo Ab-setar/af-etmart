@@ -32,7 +32,7 @@ export function createSellerProductsRouter(deps: AuthDependencies) {
   const router = Router();
   const controller = createProductsController(deps);
 
-  router.use(authenticate(deps.token.secret), requireRole('seller'));
+  router.use(authenticate(deps.token.secret, deps.db), requireRole('seller'));
   router.get('/', validate({ query: sellerListQuery }), controller.listOwn);
   router.post('/', validate({ body: createProductBody }), controller.create);
   router.get('/:id', validate({ params: idParam }), controller.getOwn);
@@ -53,7 +53,7 @@ export function createAdminProductsRouter(deps: AuthDependencies) {
   const router = Router();
   const controller = createProductsController(deps);
 
-  router.use(authenticate(deps.token.secret), requireRole('admin'));
+  router.use(authenticate(deps.token.secret, deps.db), requireRole('admin'));
   router.post(
     '/:id/suspend',
     validate({ params: idParam, body: suspendProductBody }),

@@ -4,7 +4,7 @@
   "description": "",
   "main": "src/server.ts",
   "scripts": {
-    "test": "node --env-file-if-exists=.env --test --test-concurrency=1 \"tests/**/*.test.ts\"",
+    "test": "RATE_LIMIT_DISABLED=1 node --env-file-if-exists=.env --test --test-concurrency=1 \"tests/**/*.test.ts\"",
     "dev": "node --env-file=.env --watch src/server.ts",
     "start": "node src/server.ts",
     "typecheck": "tsc",

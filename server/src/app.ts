@@ -1,5 +1,8 @@
 import express from 'express';
 import helmet from 'helmet';
+import { loadSecurity } from './config/security.ts';
+import { cors } from './middleware/cors.ts';
+import { rateLimit } from './middleware/rateLimit.ts';
 import type { Queryable } from './db/pool.ts';
 import type { Logger } from './lib/logger.ts';
 import { createErrorHandler } from './middleware/errorHandler.ts';
@@ -41,6 +44,22 @@ export function createApp({ pool, logger = console, auth }: AppDependencies) {
   app.disable('x-powered-by');
   app.use(requestId);
   app.use(helmet());
+
+  const security = loadSecurity();
+  app.set('trust proxy', security.trustProxy ? 1 : false);
+  app.use(cors(security.corsOrigins));
+  if (security.rateLimits) {
+    const general = rateLimit(security.rateLimits.general);
+    // Health checks from the hosting platform are never limited.
+    app.use('/api/v1', (req, res, next) =>
+      req.path.startsWith('/health') ? next() : general(req, res, next),
+    );
+    app.use(
+      ['/api/v1/auth/login', '/api/v1/auth/register'],
+      rateLimit(security.rateLimits.credentials),
+    );
+    app.use('/api/v1/auth/refresh', rateLimit(security.rateLimits.refresh));
+  }
   app.use(express.json({ limit: '100kb' }));
 
   app.use('/api/v1/health', createHealthRouter({ pool, logger }));

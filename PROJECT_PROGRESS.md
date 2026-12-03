@@ -1,7 +1,7 @@
 # AF-EtMart Backend Progress
 
 ## Current milestone
-Milestone 4: Core modules (not started)
+Milestone 4: Core modules (complete)
 
 ## Completed: Milestone 1, backend foundation
 - Git ignore rules and environment validation
@@ -95,3 +95,9 @@ Review and finalize the database schema
 - Batch F done: seller order list and detail, guarded status changes, stock restored once on rejection or cancellation, customer cancel, admin cancel with audit log, admin user suspend and reactivate.
 - Test result: type check and all 99 tests passed.
 - Next: Milestone 5, security hardening, API docs and production preparation.
+
+## Update 2026-12-03
+- Milestone 4 complete (auth, sellers, catalog, cart, checkout, fulfilment, admin).
+- Milestone 5 batch G done: CORS allow-list (CORS_ORIGINS), in-memory rate limits (login/register 20 per 15 min, refresh 60 per 15 min, general 300 per minute), TRUST_PROXY setting.
+- Test result: type check and all 103 tests passed.
+- Next: API documentation, security review, production preparation (Render, database SSL), merge into main.

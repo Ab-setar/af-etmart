@@ -90,3 +90,8 @@ Review and finalize the database schema
 - Decision: delivery only in Addis Ababa for now (src/config/delivery.ts).
 - Test result: type check and all 93 tests passed, including concurrent buyers for limited stock.
 - Next: Batch F, seller fulfilment, cancellation with stock restore, admin operations.
+
+## Update 2026-12-03
+- Batch F done: seller order list and detail, guarded status changes, stock restored once on rejection or cancellation, customer cancel, admin cancel with audit log, admin user suspend and reactivate.
+- Test result: type check and all 99 tests passed.
+- Next: Milestone 5, security hardening, API docs and production preparation.

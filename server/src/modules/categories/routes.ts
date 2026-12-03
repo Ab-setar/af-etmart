@@ -18,7 +18,7 @@ export function createAdminCategoriesRouter(deps: AuthDependencies) {
   const router = Router();
   const controller = createCategoriesController(deps);
 
-  router.use(authenticate(deps.token.secret), requireRole('admin'));
+  router.use(authenticate(deps.token.secret, deps.db), requireRole('admin'));
   router.get('/', controller.listAll);
   router.post('/', validate({ body: createCategoryBody }), controller.create);
   router.patch('/:id', validate({ params: idParam, body: updateCategoryBody }), controller.update);

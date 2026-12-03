@@ -17,7 +17,7 @@ import {
 export function createFulfilmentRouter(deps: AuthDependencies) {
   const router = Router();
   const c = createFulfilmentController(deps);
-  const login = authenticate(deps.token.secret);
+  const login = authenticate(deps.token.secret, deps.db);
   const seller = [login, requireRole('seller')];
   const admin = [login, requireRole('admin')];
 

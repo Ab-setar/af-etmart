@@ -29,7 +29,7 @@ export function createSellerStoreRouter(deps: AuthDependencies) {
   const router = Router();
   const controller = createStoresController(deps);
 
-  router.use(authenticate(deps.token.secret), requireRole('seller'));
+  router.use(authenticate(deps.token.secret, deps.db), requireRole('seller'));
   router.get('/', controller.getOwn);
   router.patch('/', validate({ body: updateStoreBody }), controller.updateOwn);
 
@@ -41,7 +41,7 @@ export function createAdminStoresRouter(deps: AuthDependencies) {
   const router = Router();
   const controller = createStoresController(deps);
 
-  router.use(authenticate(deps.token.secret), requireRole('admin'));
+  router.use(authenticate(deps.token.secret, deps.db), requireRole('admin'));
   router.get('/', validate({ query: adminListQuery }), controller.listForAdmin);
   router.post(
     '/:id/suspend',

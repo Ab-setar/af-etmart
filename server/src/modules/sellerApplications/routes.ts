@@ -11,7 +11,7 @@ export function createSellerApplicationsRouter(deps: AuthDependencies) {
   const router = Router();
   const controller = createSellerApplicationsController(deps);
 
-  router.use(authenticate(deps.token.secret));
+  router.use(authenticate(deps.token.secret, deps.db));
   router.post('/', requireRole('customer'), validate({ body: applyBody }), controller.apply);
   router.get('/mine', controller.listMine);
 
@@ -23,7 +23,7 @@ export function createAdminSellerApplicationsRouter(deps: AuthDependencies) {
   const router = Router();
   const controller = createSellerApplicationsController(deps);
 
-  router.use(authenticate(deps.token.secret), requireRole('admin'));
+  router.use(authenticate(deps.token.secret, deps.db), requireRole('admin'));
   router.get('/', validate({ query: listQuery }), controller.listForAdmin);
   router.post(
     '/:id/approve',

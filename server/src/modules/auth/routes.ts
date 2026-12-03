@@ -19,7 +19,7 @@ export function createAuthRouter(deps: AuthDependencies) {
   router.post('/login', validate({ body: loginBody }), controller.login);
   router.post('/refresh', validate({ body: refreshBody }), controller.refresh);
   router.post('/logout', validate({ body: refreshBody }), controller.logout);
-  router.get('/me', authenticate(deps.token.secret), controller.me);
+  router.get('/me', authenticate(deps.token.secret, deps.db), controller.me);
 
   return router;
 }

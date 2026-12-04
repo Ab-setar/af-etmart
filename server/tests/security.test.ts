@@ -109,7 +109,7 @@ test('security settings are read safely from the environment', () => {
   assert.throws(() => loadSecurity({ CORS_ORIGINS: 'not a url' }));
 
   assert.equal(loadSecurity({ RATE_LIMIT_DISABLED: '1' }).rateLimits, null);
-  assert.notEqual(loadSecurity({ RATE_LIMIT_DISABLED: '1', NODE_ENV: 'production' }).rateLimits, null);
+  assert.notEqual(loadSecurity({ RATE_LIMIT_DISABLED: '1', NODE_ENV: 'production', CORS_ORIGINS: 'https://a.example.test' }).rateLimits, null);
 });
 
 test('the real app limits repeated login attempts and sends CORS headers', async () => {

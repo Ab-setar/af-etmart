@@ -106,3 +106,8 @@ Review and finalize the database schema
 - Milestone 5 batch H done: access tokens now check role and status in the database on every request (suspension and role changes apply at once); docs/API.md and docs/SECURITY.md added.
 - Test result: type check and all 104 tests passed.
 - Next: batch I, production preparation (Render, database SSL, database roles), CLAUDE.md update, merge into main.
+
+## Update 2026-12-04
+- Milestone 5 batch I done: production guard (CORS_ORIGINS required), create-admin script, render.yaml, docs/DEPLOY.md, docs/db-roles.sql, optional MIGRATION_DATABASE_URL, CLAUDE.md rules.
+- Test result: type check and all 105 tests passed.
+- Next: open the pull request and merge backend/foundation into main, then deploy on Render.

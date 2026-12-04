@@ -20,6 +20,12 @@
 
 ## 3. First administrator
 Run from your own computer against the Render database's External URL (Render dashboard, database, Connections). Type the password without saving it in shell history:
+
+    cd server
+    read -s -p "Admin password: " ADMIN_PASSWORD; export ADMIN_PASSWORD
+    ADMIN_EMAIL=you@example.com DATABASE_URL='<external url>' DATABASE_SSL=true npm run create-admin
+    unset ADMIN_PASSWORD
+
 If you get a certificate error, report the exact message before changing any setting.
 
 ## 4. Optional: restricted app database user

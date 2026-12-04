@@ -1,0 +1,35 @@
+# Render blueprint for the AF-EtMart backend.
+databases:
+  - name: af-etmart-db
+    databaseName: af_etmart
+    user: af_etmart_owner
+    plan: free
+
+services:
+  - type: web
+    name: af-etmart-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm run migrate && npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: af-etmart-db
+          property: connectionString
+      # The internal Render connection stays on Render's private network, so SSL is off.
+      - key: DATABASE_SSL
+        value: "false"
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: TRUST_PROXY
+        value: "1"
+      # Fill in after the frontend has an address, e.g. https://your-app.vercel.app
+      - key: CORS_ORIGINS
+        sync: false

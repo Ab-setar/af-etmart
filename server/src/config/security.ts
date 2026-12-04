@@ -25,10 +25,14 @@ function parseOrigins(value: string | undefined): string[] {
 }
 
 export function loadSecurity(env: NodeJS.ProcessEnv = process.env): SecurityConfig {
+  const corsOrigins = parseOrigins(env.CORS_ORIGINS);
+  if (env.NODE_ENV === 'production' && corsOrigins.length === 0) {
+    throw new Error('CORS_ORIGINS must be set in production');
+  }
   // The off switch exists for automated tests and is ignored in production.
   const disabled = env.RATE_LIMIT_DISABLED === '1' && env.NODE_ENV !== 'production';
   return {
-    corsOrigins: parseOrigins(env.CORS_ORIGINS),
+    corsOrigins,
     trustProxy: env.TRUST_PROXY === '1',
     rateLimits: disabled
       ? null

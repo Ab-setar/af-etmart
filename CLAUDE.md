@@ -80,3 +80,10 @@ Do not assume these:
 - Image storage and hosting
 - Delivery and shipping model
 - Libraries for validation, migrations, server data and testing
+
+## Decided business rules (December 2026)
+- Payment: cash on delivery only. No online payment, no card data.
+- Delivery: Addis Ababa only for now. The served cities are listed in `server/src/config/delivery.ts`; to open a new city, add it there.
+- Backend language: TypeScript (Node runs the .ts files directly; `npm run typecheck` checks types).
+- Checkout is idempotent (client sends a UUID key), prices and totals are always computed on the server, and stock is only decremented with a guarded update.
+- Documentation: `docs/API.md` (endpoints), `docs/SECURITY.md` (security notes), `docs/DEPLOY.md` (Render).

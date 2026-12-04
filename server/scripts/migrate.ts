@@ -6,7 +6,7 @@ import { migrate } from '../src/db/migrate.ts';
 const directory = fileURLToPath(new URL('../migrations', import.meta.url));
 const config = loadEnv();
 const client = new pg.Client({
-  connectionString: config.databaseUrl,
+  connectionString: process.env.MIGRATION_DATABASE_URL ?? config.databaseUrl,
   ssl: config.databaseSsl ? { rejectUnauthorized: true } : false,
 });
 

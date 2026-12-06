@@ -1,0 +1,113 @@
+# AF-EtMart Backend Progress
+
+## Current milestone
+Milestone 4: Core modules (complete)
+
+## Completed: Milestone 1, backend foundation
+- Git ignore rules and environment validation
+- PostgreSQL connection pool and local databases
+- Express app, request IDs and health check
+- Centralized error handling and request validation
+- Security headers (helmet)
+- Server startup and graceful shutdown
+- Automated tests (`npm test` in `server/`)
+
+## Decisions
+- Node.js with ES modules, Express, pg, Zod
+- Environment files loaded with Node's `--env-file`
+- Application database role is not a superuser
+- Tests use Node's built-in `node:test` and `fetch`
+- Commit and push after every milestone
+
+## Actual test results (2026-11-30)
+- `npm test`: 11 passed, 0 failed
+- `npm audit`: 0 vulnerabilities
+- Manual: database connection, health check and SIGTERM shutdown passed
+
+## Not yet covered
+- Automated tests against the real test database
+- Automated test of startup and shutdown
+- CORS and rate limiting (to be added with later milestones)
+
+## Pending
+- Milestones 2 to 5
+
+## Next task
+Review and finalize the database schema
+
+## Update 2026-12-01 (Milestone 2 checkpoint)
+- Decision: backend converted to TypeScript; Node runs .ts files and `tsc` checks types.
+- Decision: schema recommendations approved; own SQL migration runner; node:test.
+- Done: migration runner, migrations 0001 (users, tokens, addresses) and 0002 (seller applications, stores).
+- Test result: type check passed; 28 tests passed, 0 failed.
+- Next: categories, products and product images.
+
+## Update 2026-12-01
+- Done: migrations 0003-0006 (catalog, carts, orders, audit logs); 15 tables.
+- Test result: type check and all tests passed.
+- Next: seed data, then Milestone 3.
+
+## Update 2026-12-01
+- Milestone 2 complete: 15 tables, migration runner, safe seed data.
+- Test result: type check and all tests passed; seed run twice.
+- Next: Milestone 3, authentication.
+
+## Update 2026-12-02
+- Milestone 2 complete: 15 tables, migration runner, safe seed data.
+- Test result: type check and all tests passed; seed run twice.
+- Next: Milestone 3, authentication.
+
+## Update 2026-12-02
+- Milestone 3 complete: register, login, refresh rotation with reuse detection, logout, /me, authenticate and requireRole middleware.
+- Decision: jose for JWT (HS256, 15 min); refresh tokens stored as SHA-256 hashes.
+- Test result: type check and all 54 tests passed.
+- Known gaps for Milestone 5: login rate limiting; suspended users keep a valid access token until it expires.
+- Next: Milestone 4, core modules (users, seller applications, stores, categories, products...).
+
+## Update 2026-12-02
+- Batch A done: users profile update, seller applications, admin approval and rejection with audit logs.
+- Test result: type check and all 62 tests passed.
+- Note: a new seller must log in or refresh to get a token with the seller role.
+- Next: Batch B, stores and categories.
+
+## Update 2026-12-02
+- Batch B done: public and seller store endpoints, admin store suspension, categories.
+- Test result: type check and all 69 tests passed.
+- Next: Batch C, products, images, search and filtering.
+
+## Update 2026-12-02
+- Batch C done: products, images, search and filtering, admin product moderation.
+- Test result: type check and all 76 tests passed.
+- Next: Batch D, addresses and carts.
+
+## Update 2026-12-02
+- Batch D done: addresses and carts with seller grouping, exact integer totals and stock checks.
+- Test result: type check and all 87 tests passed.
+- Next: Batch E, checkout and orders (launch city name still needed).
+
+## Update 2026-12-03
+- Batch E done: checkout with seller order split, snapshots, idempotency, guarded stock and COD only; customer order views.
+- Decision: delivery only in Addis Ababa for now (src/config/delivery.ts).
+- Test result: type check and all 93 tests passed, including concurrent buyers for limited stock.
+- Next: Batch F, seller fulfilment, cancellation with stock restore, admin operations.
+
+## Update 2026-12-03
+- Batch F done: seller order list and detail, guarded status changes, stock restored once on rejection or cancellation, customer cancel, admin cancel with audit log, admin user suspend and reactivate.
+- Test result: type check and all 99 tests passed.
+- Next: Milestone 5, security hardening, API docs and production preparation.
+
+## Update 2026-12-03
+- Milestone 4 complete (auth, sellers, catalog, cart, checkout, fulfilment, admin).
+- Milestone 5 batch G done: CORS allow-list (CORS_ORIGINS), in-memory rate limits (login/register 20 per 15 min, refresh 60 per 15 min, general 300 per minute), TRUST_PROXY setting.
+- Test result: type check and all 103 tests passed.
+- Next: API documentation, security review, production preparation (Render, database SSL), merge into main.
+
+## Update 2026-12-03
+- Milestone 5 batch H done: access tokens now check role and status in the database on every request (suspension and role changes apply at once); docs/API.md and docs/SECURITY.md added.
+- Test result: type check and all 104 tests passed.
+- Next: batch I, production preparation (Render, database SSL, database roles), CLAUDE.md update, merge into main.
+
+## Update 2026-12-04
+- Milestone 5 batch I done: production guard (CORS_ORIGINS required), create-admin script, render.yaml, docs/DEPLOY.md, docs/db-roles.sql, optional MIGRATION_DATABASE_URL, CLAUDE.md rules.
+- Test result: type check and all 105 tests passed.
+- Next: open the pull request and merge backend/foundation into main, then deploy on Render.

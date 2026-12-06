@@ -5,7 +5,7 @@ description: Node.js + Express.js API conventions for AF-EtMart, covering modula
 
 # Express Backend
 
-Stack: Node.js (a supported LTS release), Express, JavaScript, PostgreSQL. Pick one module system (ES modules preferred) and use it throughout.
+Stack: Node.js (a supported LTS release), Express, TypeScript, PostgreSQL. Pick one module system (ES modules preferred) and use it throughout.
 
 ## Related skills
 

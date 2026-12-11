@@ -127,7 +127,7 @@ export async function checkout(deps: AuthDependencies, userId: string, input: Ch
     const deliveryTotal = [...groups.values()].reduce((sum, group) => sum + group.deliveryFee, 0);
     const total = itemsTotal + deliveryTotal;
 
-    if (input.expectedTotalSantim !== undefined && input.expectedTotalSantim !== total) {
+    if (input.expectedTotalSantim !== total) {
       throw conflictError(
         'Prices or delivery fees changed. Review your cart and try again.',
         'PRICE_CHANGED',

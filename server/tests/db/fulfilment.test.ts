@@ -70,9 +70,13 @@ async function place(productIds: string[]) {
   for (const productId of productIds) {
     await api('POST', '/cart/items', buyer.token, { productId, quantity: 1 });
   }
+  const cart = data<{ cart: { totals: { totalSantim: number } } }>(
+    await api('GET', '/cart', buyer.token),
+  ).cart;
   const result = await api('POST', '/orders', buyer.token, {
     addressId: buyer.addressId,
     idempotencyKey: randomUUID(),
+    expectedTotalSantim: cart.totals.totalSantim,
   });
   assert.equal(result.status, 201);
   return { buyer, order: data<{ order: Placed }>(result).order };

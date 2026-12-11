@@ -52,7 +52,7 @@ export function createApp({ pool, logger = console, auth }: AppDependencies) {
     const general = rateLimit(security.rateLimits.general);
     // Health checks from the hosting platform are never limited.
     app.use('/api/v1', (req, res, next) =>
-      req.path.startsWith('/health') ? next() : general(req, res, next),
+      (req.path === '/health' || req.path === '/health/') ? next() : general(req, res, next),
     );
     app.use(
       ['/api/v1/auth/login', '/api/v1/auth/register'],

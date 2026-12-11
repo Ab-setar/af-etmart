@@ -111,3 +111,8 @@ Review and finalize the database schema
 - Milestone 5 batch I done: production guard (CORS_ORIGINS required), create-admin script, render.yaml, docs/DEPLOY.md, docs/db-roles.sql, optional MIGRATION_DATABASE_URL, CLAUDE.md rules.
 - Test result: type check and all 105 tests passed.
 - Next: open the pull request and merge backend/foundation into main, then deploy on Render.
+
+## Update 2026-12-11
+- Audit batch J done: CORS allows PUT (with preflight test), health check cached 5 s, checkout requires expectedTotalSantim, DEPLOY.md fixed, root .gitignore added, stray files removed.
+- Test result: type check and all 110 tests passed.
+- Next: batch K (seller suspension also suspends the store, 48-hour expiry of unconfirmed orders, open-order cap), then batch L (restricted database role).

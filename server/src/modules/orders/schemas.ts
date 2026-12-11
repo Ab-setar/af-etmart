@@ -4,7 +4,7 @@ import { z } from 'zod';
 export const checkoutBody = z.strictObject({
   addressId: z.string().regex(/^[1-9][0-9]{0,17}$/),
   idempotencyKey: z.uuid(),
-  expectedTotalSantim: z.number().int().min(1).optional(),
+  expectedTotalSantim: z.number().int().min(0),
 });
 
 export const listQuery = z.strictObject({

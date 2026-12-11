@@ -70,11 +70,21 @@ async function customer(key: string, city = 'Addis Ababa') {
 const add = (token: string, productId: string, quantity: number) =>
   api('POST', '/cart/items', token, { productId, quantity });
 
-const checkout = (
+const cartTotal = (result: { body: { data?: unknown } }) =>
+  data<{ cart: { totals: { totalSantim: number } } }>(result).cart.totals.totalSantim;
+
+// Sends the total the customer saw, like a real client.
+const checkout = async (
   token: string,
   addressId: string,
   extra: Record<string, unknown> = {},
-) => api('POST', '/orders', token, { addressId, idempotencyKey: randomUUID(), ...extra });
+) =>
+  api('POST', '/orders', token, {
+    addressId,
+    idempotencyKey: randomUUID(),
+    expectedTotalSantim: cartTotal(await api('GET', '/cart', token)),
+    ...extra,
+  });
 
 const stockOf = async (productId: string) => {
   const { rows } = await harness.pool.query('SELECT stock_quantity FROM products WHERE id = $1', [
@@ -124,7 +134,9 @@ test('a repeated request returns the same order and takes stock only once', asyn
   const productId = await newProduct(sellerA);
   await add(token, productId, 1);
   const key = randomUUID();
-  const send = (id: string) => api('POST', '/orders', token, { addressId: id, idempotencyKey: key });
+  const expectedTotalSantim = cartTotal(await api('GET', '/cart', token));
+  const send = (id: string) =>
+    api('POST', '/orders', token, { addressId: id, idempotencyKey: key, expectedTotalSantim });
 
   const first = await send(addressId);
   assert.equal(first.status, 201);
@@ -235,4 +247,14 @@ test('customers see only their own orders', async () => {
   ).orders;
   assert.equal(mine.length, 1);
   assert.equal(mine[0]?.sellerOrders.length, 1);
+});
+
+test('checkout needs the total the customer saw', async () => {
+  const { token, addressId } = await customer('buyer-total');
+  const productId = await newProduct(sellerA);
+  await add(token, productId, 1);
+
+  const missing = await api('POST', '/orders', token, { addressId, idempotencyKey: randomUUID() });
+  assert.equal(missing.status, 422);
+  assert.equal(await stockOf(productId), 5);
 });

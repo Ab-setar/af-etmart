@@ -3,7 +3,7 @@
 ## 1. First deploy
 1. Push the code to GitHub (the branch you deploy from).
 2. Render dashboard: New, Blueprint, pick the repository. Render reads `render.yaml` and creates the API service and the PostgreSQL database.
-3. When asked, leave `CORS_ORIGINS` empty for now. The service will not start in production until it is set, so open the service, Environment, and set `CORS_ORIGINS` to your frontend address (for example `https://your-app.vercel.app`). Several origins are comma separated. No `*`.
+3. When Render asks for `CORS_ORIGINS`, enter your frontend address (for example `https://your-app.vercel.app`, or `http://localhost:5173` until the frontend exists). The service will not start in production without it. You can change it later under Environment. Several origins are comma separated. No `*`.
 4. Redeploy. Each start runs the migrations, then the server.
 5. Check `https://<your-service>.onrender.com/api/v1/health`. It should answer 200.
 
@@ -19,12 +19,13 @@
 | MIGRATION_DATABASE_URL | Optional. Owner connection used only by migrations (see section 4) |
 
 ## 3. First administrator
-Run from your own computer against the Render database's External URL (Render dashboard, database, Connections). Type the password without saving it in shell history:
+Run from your own computer against the Render database's External URL (Render dashboard, database, Connections). Type the database URL and the password without saving them in shell history (both are secrets):
 
     cd server
+    read -s -p "External database URL: " DATABASE_URL; export DATABASE_URL
     read -s -p "Admin password: " ADMIN_PASSWORD; export ADMIN_PASSWORD
-    ADMIN_EMAIL=you@example.com DATABASE_URL='<external url>' DATABASE_SSL=true npm run create-admin
-    unset ADMIN_PASSWORD
+    ADMIN_EMAIL=you@example.com DATABASE_SSL=true npm run create-admin
+    unset DATABASE_URL ADMIN_PASSWORD
 
 If you get a certificate error, report the exact message before changing any setting.
 

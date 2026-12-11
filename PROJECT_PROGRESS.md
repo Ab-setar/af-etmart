@@ -116,3 +116,8 @@ Review and finalize the database schema
 - Audit batch J done: CORS allows PUT (with preflight test), health check cached 5 s, checkout requires expectedTotalSantim, DEPLOY.md fixed, root .gitignore added, stray files removed.
 - Test result: type check and all 110 tests passed.
 - Next: batch K (seller suspension also suspends the store, 48-hour expiry of unconfirmed orders, open-order cap), then batch L (restricted database role).
+
+## Update 2026-12-11
+- Audit batch K done: suspending a seller user suspends their store (audit entry), pending orders expire after 48 hours (startup + hourly, stock returned once), max 5 pending orders per customer.
+- Test result: type check and all 113 tests passed.
+- Next: update docs/API.md, then batch L (restricted database role).

@@ -1,3 +1,4 @@
+import type { Pool } from 'pg';
 import { withTransaction, type Run } from '../../db/transaction.ts';
 import { recordAudit } from '../../lib/audit.ts';
 import { AppError, conflictError, notFoundError, validationError } from '../../lib/errors.ts';
@@ -19,7 +20,7 @@ const RESTORES_STOCK = new Set(['rejected', 'cancelled']);
 type Move = {
   sellerOrderId: string;
   to: string;
-  actorId: string;
+  actorId: string | null;
   reason: string | null;
   canMove: (from: string) => boolean;
   sellerId?: string;
@@ -385,6 +386,23 @@ export async function setUserStatus(
         targetId,
       ]);
     }
+    if (to === 'suspended' && target.role === 'seller') {
+      // A suspended seller must not keep selling. Reactivating the user does not
+      // reopen the store: an administrator does that on purpose.
+      const stores = await run<{ id: string }>(
+        "UPDATE seller_profiles SET status = 'suspended' WHERE user_id = $1 AND status = 'active' RETURNING id",
+        [targetId],
+      );
+      for (const store of stores.rows) {
+        await recordAudit(run, {
+          actorId: adminId,
+          action: 'store.suspend',
+          targetType: 'store',
+          targetId: store.id,
+          details: { reason: 'Seller account suspended', userId: targetId },
+        });
+      }
+    }
     await recordAudit(run, {
       actorId: adminId,
       action: to === 'suspended' ? 'user.suspend' : 'user.reactivate',
@@ -394,4 +412,42 @@ export async function setUserStatus(
     });
     return { id: targetId, status: to };
   });
+}
+
+export const PENDING_ORDER_HOURS = 48;
+
+// Cancels seller orders the seller did not confirm in time and returns their stock.
+// Each order has its own transaction, so one problem never blocks the rest, and two
+// servers running this at once cannot cancel the same order twice (the row is locked).
+export async function expireStaleOrders(
+  db: Pick<Pool, 'query' | 'connect'>,
+  hours = PENDING_ORDER_HOURS,
+  limit = 100,
+): Promise<number> {
+  const { rows } = await db.query<{ id: string }>(
+    `SELECT id FROM seller_orders
+     WHERE status = 'pending' AND created_at < now() - make_interval(hours => $1::int)
+     ORDER BY id LIMIT $2`,
+    [hours, limit],
+  );
+
+  let expired = 0;
+  for (const row of rows) {
+    try {
+      await withTransaction(db, async (run) => {
+        await move(run, {
+          sellerOrderId: row.id,
+          to: 'cancelled',
+          actorId: null,
+          reason: `Not confirmed by the seller within ${hours} hours`,
+          canMove: (from) => from === 'pending',
+        });
+      });
+      expired += 1;
+    } catch (error) {
+      // Someone confirmed or cancelled it in the meantime: skip it.
+      if (!(error instanceof AppError)) throw error;
+    }
+  }
+  return expired;
 }

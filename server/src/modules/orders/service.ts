@@ -25,6 +25,7 @@ type Problem = { productId: string; problem: 'unavailable' | 'insufficient_stock
 type Group = { sellerId: string; deliveryFee: number; lines: LineRow[] };
 
 const ALREADY_OPEN = 'IDEMPOTENCY_KEY_REUSED';
+const MAX_PENDING_ORDERS = 5;
 
 // Everything below uses whole santim. The largest possible total
 // (10,000,000,000 x 99 x 50 items) is far below the safe JavaScript integer limit,
@@ -53,6 +54,20 @@ export async function checkout(deps: AuthDependencies, userId: string, input: Ch
     }
 
     if (!cartId) throw new AppError(422, 'EMPTY_CART', 'Your cart is empty');
+
+    // The cart lock above makes this count safe against two simultaneous checkouts.
+    const open = await run<{ n: number }>(
+      `SELECT count(DISTINCT so.order_id)::int AS n
+       FROM seller_orders so JOIN orders o ON o.id = so.order_id
+       WHERE o.customer_id = $1 AND so.status = 'pending'`,
+      [userId],
+    );
+    if ((open.rows[0]?.n ?? 0) >= MAX_PENDING_ORDERS) {
+      throw conflictError(
+        'You have too many orders waiting for confirmation. Wait for the sellers or cancel one.',
+        'TOO_MANY_PENDING_ORDERS',
+      );
+    }
 
     const address = await run<{
       recipient_name: string;

@@ -1,6 +1,7 @@
 import { createApp } from './app.ts';
 import { loadEnv } from './config/env.ts';
 import { createPool } from './db/pool.ts';
+import { expireStaleOrders } from './modules/fulfilment/service.ts';
 
 const SHUTDOWN_TIMEOUT_MS = 10_000;
 
@@ -16,6 +17,18 @@ const server = app.listen(config.port, (error) => {
   }
   console.log(`API listening on port ${config.port} (${config.nodeEnv})`);
 });
+
+// Unconfirmed orders expire after 48 hours and their stock goes back on sale.
+// Runs at startup and then every hour (only while the service is awake).
+const runExpiry = () =>
+  expireStaleOrders(pool).then(
+    (count) => {
+      if (count > 0) console.log(`Expired ${count} unconfirmed order(s)`);
+    },
+    (error) => console.error('Order expiry failed:', error instanceof Error ? error.message : error),
+  );
+void runExpiry();
+setInterval(() => void runExpiry(), 60 * 60 * 1000).unref();
 
 let isShuttingDown = false;
 

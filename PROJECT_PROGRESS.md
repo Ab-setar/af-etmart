@@ -121,3 +121,7 @@ Review and finalize the database schema
 - Audit batch K done: suspending a seller user suspends their store (audit entry), pending orders expire after 48 hours (startup + hourly, stock returned once), max 5 pending orders per customer.
 - Test result: type check and all 113 tests passed.
 - Next: update docs/API.md, then batch L (restricted database role).
+
+## Update 2026-12-12
+- Docs updated for batches J and K (API.md, SECURITY.md).
+- Next: deploy on Render per docs/DEPLOY.md, post-deploy checks, then batch L (restricted database role).

@@ -10,13 +10,13 @@ Base path: `/api/v1`. JSON only. Delivery: Addis Ababa only. Payment: cash on de
 - **Phone format:** `+251` followed by 9 digits.
 - **Paging:** `?page=1&limit=20` (limit max 50, or 100 where noted).
 - **Rate limits (per IP):** login/register 20 per 15 min, refresh 60 per 15 min, everything else 300 per minute. Answer is 429 with `Retry-After`.
-- **CORS:** only origins listed in the server's `CORS_ORIGINS`.
+- **CORS:** only origins listed in the server's `CORS_ORIGINS`. Allowed methods: GET, POST, PUT, PATCH, DELETE. Allowed request headers: Authorization, Content-Type.
 - Unknown request fields are rejected with 422. Prices, totals, roles, seller IDs and order statuses are never accepted from the client except where listed below.
 
 ## Public
 | Method | Path | Notes |
 |---|---|---|
-| GET | /health | Server and database check |
+| GET | /health | Server and database check (not rate limited; the database is asked at most once every 5 seconds) |
 | GET | /categories | Active categories |
 | GET | /products | Query: `q`, `categoryId`, `storeSlug`, `minPrice`, `maxPrice`, `sort` (newest, price_asc, price_desc), `page`, `limit` |
 | GET | /products/:id | Active products only |
@@ -41,15 +41,15 @@ Base path: `/api/v1`. JSON only. Delivery: Addis Ababa only. Payment: cash on de
 | GET, DELETE | /cart | Grouped by store with delivery fees and totals. DELETE empties the cart |
 | POST | /cart/items | `productId`, `quantity` (1-99). Max 50 lines. Own products are refused (`OWN_PRODUCT`) |
 | PATCH, DELETE | /cart/items/:productId | PATCH: `quantity` |
-| POST | /orders | Checkout. Body: `addressId`, `idempotencyKey` (new UUID per attempt, reuse it only when retrying), `expectedTotalSantim` (optional, the total the customer saw). 201 new, 200 when the same key is repeated |
+| POST | /orders | Checkout. Body: `addressId`, `idempotencyKey` (new UUID per attempt, reuse it only when retrying), `expectedTotalSantim` (required: the total the customer saw, `cart.totals.totalSantim` from `GET /cart`). 201 new, 200 when the same key is repeated |
 | GET | /orders, /orders/:id | Own orders only |
 | POST | /orders/:id/cancel | Body `{}` or `{ "reason" }`. Cancels the parts no seller has confirmed yet |
 | POST | /seller-applications | Customers only: `businessName`, `legalName`, `businessPhone`, `businessEmail`, `physicalAddress`, `tinNumber`, `licenseNumber` |
 | GET | /seller-applications/mine | Own applications |
 
-Checkout error codes: `EMPTY_CART` (422), `CITY_NOT_SERVED` (422), `CART_CHANGED` (409, `details` lists items), `PRICE_CHANGED` (409, `details.totalSantim`), `IDEMPOTENCY_KEY_REUSED` (409), `OWN_PRODUCT` (403).
+Checkout error codes: `EMPTY_CART` (422), `CITY_NOT_SERVED` (422), `CART_CHANGED` (409, `details` lists items), `PRICE_CHANGED` (409, `details.totalSantim`), `IDEMPOTENCY_KEY_REUSED` (409), `OWN_PRODUCT` (403), `TOO_MANY_PENDING_ORDERS` (409: a customer can have at most 5 orders waiting for confirmation).
 
-An order contains `sellerOrders`, one per store, each with its own status: pending, confirmed, dispatched, delivery_failed, delivered, rejected, cancelled. Items keep the product name and price from the moment of purchase.
+An order contains `sellerOrders`, one per store, each with its own status: pending, confirmed, dispatched, delivery_failed, delivered, rejected, cancelled. Items keep the product name and price from the moment of purchase. A part that is still pending 48 hours after it was placed is cancelled automatically (reason: not confirmed by the seller within 48 hours) and its stock returns.
 
 ## Seller (role seller; only their own store's data)
 | Method | Path | Body or notes |
@@ -80,5 +80,5 @@ Seller order changes: pending to confirmed or rejected; confirmed to dispatched 
 | GET | /admin/orders, /admin/orders/:id | `status`, `page`, `limit` |
 | POST | /admin/orders/:id/cancel | `reason` (required). Allowed while not yet delivered |
 | GET | /admin/users | `role`, `status`, `page`, `limit` |
-| POST | /admin/users/:id/suspend | `reason`. Revokes their sessions. Admins and yourself cannot be suspended |
+| POST | /admin/users/:id/suspend | `reason`. Revokes their sessions. Admins and yourself cannot be suspended. If the user is a seller, their store is suspended too. Reactivating the user does not reopen the store: use `/admin/stores/:id/reactivate` |
 | POST | /admin/users/:id/reactivate | No body |

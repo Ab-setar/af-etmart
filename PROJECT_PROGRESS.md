@@ -125,3 +125,8 @@ Review and finalize the database schema
 ## Update 2026-12-12
 - Docs updated for batches J and K (API.md, SECURITY.md).
 - Next: deploy on Render per docs/DEPLOY.md, post-deploy checks, then batch L (restricted database role).
+
+## Update 2026-12-13
+- Frontend F1 done: client/ scaffold (Vite, React, Tailwind, router, TanStack Query), API client, home page with API status.
+- Next: F2 (login, register, token refresh, protected pages).
+- Render: API deployed but health check not yet confirmed; connect and verify after the frontend exists.

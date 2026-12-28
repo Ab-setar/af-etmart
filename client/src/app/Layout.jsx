@@ -20,6 +20,7 @@ export default function Layout() {
             {signedIn ? (
               <>
                 <Link to="/cart" className="underline">Cart{count > 0 ? ` (${count})` : ''}</Link>
+                <Link to="/orders" className="underline">Orders</Link>
                 <Link to="/account" className="underline">{user.fullName}</Link>
                 <button type="button" onClick={() => logout()} className="rounded border border-slate-300 px-3 py-1">
                   Log out

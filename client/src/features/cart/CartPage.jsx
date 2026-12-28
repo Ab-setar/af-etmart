@@ -99,7 +99,7 @@ export default function CartPage() {
 
       <div className="mt-4 flex items-center justify-between">
         <button type="button" disabled={clear.isPending} onClick={() => clear.mutate()} className="rounded border border-slate-300 px-3 py-1 disabled:opacity-50">Clear cart</button>
-        <button type="button" disabled className="rounded-lg bg-slate-300 px-4 py-2 font-medium text-slate-700">Checkout comes in the next batch</button>
+        <Link to="/checkout" className="rounded-lg bg-emerald-700 px-4 py-2 font-medium text-white">Checkout</Link>
       </div>
     </section>
   );

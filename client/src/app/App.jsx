@@ -8,6 +8,9 @@ import ProductsPage from '../features/catalog/ProductsPage.jsx';
 import StorePage from '../features/catalog/StorePage.jsx';
 import AddressesPage from '../features/addresses/AddressesPage.jsx';
 import CartPage from '../features/cart/CartPage.jsx';
+import CheckoutPage from '../features/orders/CheckoutPage.jsx';
+import OrderPage from '../features/orders/OrderPage.jsx';
+import OrdersPage from '../features/orders/OrdersPage.jsx';
 import Layout from './Layout.jsx';
 
 function NotFound() {
@@ -34,6 +37,9 @@ export default function App() {
           <Route path="/account" element={<AccountPage />} />
           <Route path="/account/addresses" element={<AddressesPage />} />
           <Route path="/cart" element={<CartPage />} />
+          <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/orders" element={<OrdersPage />} />
+          <Route path="/orders/:id" element={<OrderPage />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Route>

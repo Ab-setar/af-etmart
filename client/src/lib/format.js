@@ -10,3 +10,6 @@ export function birrToSantim(text) {
   const birr = Number(value);
   return Number.isFinite(birr) && birr >= 0 ? Math.round(birr * 100) : null;
 }
+
+export const formatDate = (value) =>
+  new Date(value).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Addis_Ababa' });

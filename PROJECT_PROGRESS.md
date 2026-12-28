@@ -142,3 +142,7 @@ Review and finalize the database schema
 ## Update 2026-12-28
 - Frontend F4 done: add to cart, cart page (server totals, per-store delivery fees, issue flags), header cart count, address book (add, default, delete).
 - Next: F5 (checkout with expected total and idempotency key, my orders, cancel).
+
+## Update 2026-12-28
+- Frontend F5 done: checkout (address choice, expected total, one idempotency key per address), orders list, order page with history, cancel of unconfirmed parts.
+- Next: F6 (polish: mobile 360px, keyboard and contrast checks, empty and error states), then seller and admin screens.

@@ -134,3 +134,7 @@ Review and finalize the database schema
 ## Update 2026-12-28
 - Frontend F2 done: register, login, logout, token refresh with tab lock (refresh token in localStorage, access token in memory), RequireAuth guard, account page.
 - Next: F3 (product list with search, filters and paging, product page, store page).
+
+## Update 2026-12-28
+- Frontend F3 done: product list with search, category, price and sort filters and paging in the URL, product page, store page, ETB formatting, api client returns paging meta.
+- Next: F4 (cart and delivery addresses).

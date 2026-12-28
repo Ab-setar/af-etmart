@@ -12,7 +12,7 @@ export class ApiError extends Error {
   }
 }
 
-async function send(path, { method = 'GET', body, signal, token } = {}) {
+async function send(path, { method = 'GET', body, signal, token, meta } = {}) {
   const headers = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -32,7 +32,8 @@ async function send(path, { method = 'GET', body, signal, token } = {}) {
 
   const json = await response.json().catch(() => null);
   if (!response.ok) throw new ApiError(response.status, json);
-  return json?.data;
+  // With meta: true the paging details come back too, as data.meta.
+  return meta ? { ...json?.data, meta: json?.meta } : json?.data;
 }
 
 async function refreshNow() {

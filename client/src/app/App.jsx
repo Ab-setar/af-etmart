@@ -1,22 +1,12 @@
 import { Link, Route, Routes } from 'react-router-dom';
-import ApiStatus from '../components/ApiStatus.jsx';
 import AccountPage from '../features/auth/AccountPage.jsx';
 import LoginPage from '../features/auth/LoginPage.jsx';
 import RegisterPage from '../features/auth/RegisterPage.jsx';
 import RequireAuth from '../features/auth/RequireAuth.jsx';
+import ProductPage from '../features/catalog/ProductPage.jsx';
+import ProductsPage from '../features/catalog/ProductsPage.jsx';
+import StorePage from '../features/catalog/StorePage.jsx';
 import Layout from './Layout.jsx';
-
-function Home() {
-  return (
-    <section>
-      <h1 className="text-3xl font-bold">AF-EtMart</h1>
-      <p className="mt-2 text-slate-600">Ethiopia's multi-vendor marketplace.</p>
-      <div className="mt-6">
-        <ApiStatus />
-      </div>
-    </section>
-  );
-}
 
 function NotFound() {
   return (
@@ -33,7 +23,9 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<ProductsPage />} />
+        <Route path="/products/:id" element={<ProductPage />} />
+        <Route path="/stores/:slug" element={<StorePage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route element={<RequireAuth />}>

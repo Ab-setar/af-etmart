@@ -1,9 +1,12 @@
 import { Link, Outlet } from 'react-router-dom';
 import { useAuth } from '../features/auth/AuthProvider.jsx';
+import { countItems, useCart } from '../features/cart/hooks.js';
 
 export default function Layout() {
   const { status, user, logout } = useAuth();
   const signedIn = status === 'authenticated' && user;
+  const cart = useCart();
+  const count = countItems(cart.data?.cart);
 
   return (
     <>
@@ -16,6 +19,7 @@ export default function Layout() {
           <div className="flex items-center gap-4">
             {signedIn ? (
               <>
+                <Link to="/cart" className="underline">Cart{count > 0 ? ` (${count})` : ''}</Link>
                 <Link to="/account" className="underline">{user.fullName}</Link>
                 <button type="button" onClick={() => logout()} className="rounded border border-slate-300 px-3 py-1">
                   Log out

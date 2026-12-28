@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useAuth } from './AuthProvider.jsx';
 
 export default function AccountPage() {
@@ -16,6 +17,9 @@ export default function AccountPage() {
         <dt className="font-medium">Role</dt>
         <dd>{user.role}</dd>
       </dl>
+      <p className="mt-6">
+        <Link to="/account/addresses" className="text-emerald-800 underline">Manage my addresses</Link>
+      </p>
     </section>
   );
 }

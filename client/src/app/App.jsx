@@ -6,6 +6,8 @@ import RequireAuth from '../features/auth/RequireAuth.jsx';
 import ProductPage from '../features/catalog/ProductPage.jsx';
 import ProductsPage from '../features/catalog/ProductsPage.jsx';
 import StorePage from '../features/catalog/StorePage.jsx';
+import AddressesPage from '../features/addresses/AddressesPage.jsx';
+import CartPage from '../features/cart/CartPage.jsx';
 import Layout from './Layout.jsx';
 
 function NotFound() {
@@ -30,6 +32,8 @@ export default function App() {
         <Route path="/register" element={<RegisterPage />} />
         <Route element={<RequireAuth />}>
           <Route path="/account" element={<AccountPage />} />
+          <Route path="/account/addresses" element={<AddressesPage />} />
+          <Route path="/cart" element={<CartPage />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Route>

@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../../lib/api.js';
 import { formatEtb } from '../../lib/format.js';
+import AddToCart from '../cart/AddToCart.jsx';
 
 export default function ProductPage() {
   const { id } = useParams();
@@ -38,6 +39,7 @@ export default function ProductPage() {
           {product.inStock ? `In stock (${product.stockQuantity} available)` : 'Out of stock'}
         </p>
         <p className="mt-4 whitespace-pre-line">{product.description}</p>
+        <AddToCart product={product} />
         <dl className="mt-6 space-y-1 text-sm">
           <div className="flex gap-2">
             <dt className="font-medium">Sold by</dt>

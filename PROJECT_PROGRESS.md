@@ -138,3 +138,7 @@ Review and finalize the database schema
 ## Update 2026-12-28
 - Frontend F3 done: product list with search, category, price and sort filters and paging in the URL, product page, store page, ETB formatting, api client returns paging meta.
 - Next: F4 (cart and delivery addresses).
+
+## Update 2026-12-28
+- Frontend F4 done: add to cart, cart page (server totals, per-store delivery fees, issue flags), header cart count, address book (add, default, delete).
+- Next: F5 (checkout with expected total and idempotency key, my orders, cancel).

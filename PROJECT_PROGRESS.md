@@ -146,3 +146,7 @@ Review and finalize the database schema
 ## Update 2026-12-28
 - Frontend F5 done: checkout (address choice, expected total, one idempotency key per address), orders list, order page with history, cancel of unconfirmed parts.
 - Next: F6 (polish: mobile 360px, keyboard and contrast checks, empty and error states), then seller and admin screens.
+
+## Update 2026-12-28
+- Frontend F6 done: polish (focus outline, reduced motion, header wraps on phones, page titles, crash page, card heading levels).
+- Customer shopping flow complete. Next: seller screens (apply, store, products, orders), then admin screens.

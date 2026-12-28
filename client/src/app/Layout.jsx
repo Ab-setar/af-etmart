@@ -1,12 +1,31 @@
-import { Link, Outlet } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../features/auth/AuthProvider.jsx';
 import { countItems, useCart } from '../features/cart/hooks.js';
+
+const TITLES = [
+  ['/cart', 'Cart'],
+  ['/checkout', 'Checkout'],
+  ['/orders', 'My orders'],
+  ['/account', 'My account'],
+  ['/login', 'Log in'],
+  ['/register', 'Register'],
+  ['/products/', 'Product'],
+  ['/stores/', 'Store'],
+];
 
 export default function Layout() {
   const { status, user, logout } = useAuth();
   const signedIn = status === 'authenticated' && user;
   const cart = useCart();
   const count = countItems(cart.data?.cart);
+  const { pathname } = useLocation();
+
+  // Each page gets its own browser-tab title, which screen readers announce.
+  useEffect(() => {
+    const match = TITLES.find(([prefix]) => pathname.startsWith(prefix));
+    document.title = match ? `${match[1]} | AF-EtMart` : 'AF-EtMart';
+  }, [pathname]);
 
   return (
     <>
@@ -14,9 +33,9 @@ export default function Layout() {
         Skip to content
       </a>
       <header className="border-b border-slate-200">
-        <nav aria-label="Main" className="mx-auto flex max-w-5xl items-center justify-between gap-4 p-4">
+        <nav aria-label="Main" className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 p-4">
           <Link to="/" className="text-xl font-bold text-emerald-800">AF-EtMart</Link>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {signedIn ? (
               <>
                 <Link to="/cart" className="underline">Cart{count > 0 ? ` (${count})` : ''}</Link>

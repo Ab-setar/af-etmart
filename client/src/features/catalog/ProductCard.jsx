@@ -8,7 +8,7 @@ export default function ProductCard({ product }) {
         <div aria-hidden="true" className="flex aspect-square items-center justify-center rounded bg-slate-100 text-4xl font-bold text-slate-400">
           {product.name.charAt(0).toUpperCase()}
         </div>
-        <h3 className="mt-2 font-medium">{product.name}</h3>
+        <span className="mt-2 block font-medium">{product.name}</span>
       </Link>
       <p className="mt-1 font-semibold">{formatEtb(product.priceSantim)}</p>
       <p className="text-sm text-slate-600">{product.store.storeName}</p>

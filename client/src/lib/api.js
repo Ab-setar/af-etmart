@@ -1,4 +1,6 @@
-// The only place that calls fetch. Login tokens are added here in the next batch.
+// The only place that calls fetch. It adds the login token and refreshes it when needed.
+import { clearSession, getState, readRefreshToken, setSession } from './session.js';
+
 const BASE_URL = import.meta.env.VITE_API_URL || '/api/v1';
 
 export class ApiError extends Error {
@@ -10,13 +12,17 @@ export class ApiError extends Error {
   }
 }
 
-export async function api(path, { method = 'GET', body, signal } = {}) {
+async function send(path, { method = 'GET', body, signal, token } = {}) {
+  const headers = {};
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  if (token) headers.Authorization = `Bearer ${token}`;
+
   let response;
   try {
     response = await fetch(`${BASE_URL}${path}`, {
       method,
       signal,
-      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+      headers,
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch (error) {
@@ -27,4 +33,47 @@ export async function api(path, { method = 'GET', body, signal } = {}) {
   const json = await response.json().catch(() => null);
   if (!response.ok) throw new ApiError(response.status, json);
   return json?.data;
+}
+
+async function refreshNow() {
+  // Read inside the lock: another tab may have just rotated the token.
+  const refreshToken = readRefreshToken();
+  if (!refreshToken) {
+    clearSession();
+    throw new ApiError(401, { error: { code: 'UNAUTHORIZED', message: 'Please sign in' } });
+  }
+  try {
+    const { tokens } = await send('/auth/refresh', { method: 'POST', body: { refreshToken } });
+    setSession({ tokens });
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) clearSession();
+    throw error;
+  }
+}
+
+let refreshing = null; // one refresh at a time in this tab
+
+export function refreshSession() {
+  // The lock makes tabs take turns, so the backend never sees a token used twice.
+  refreshing ??= (navigator.locks ? navigator.locks.request('af-refresh', refreshNow) : refreshNow()).finally(
+    () => {
+      refreshing = null;
+    },
+  );
+  return refreshing;
+}
+
+export async function api(path, { auth = false, ...options } = {}) {
+  if (!auth) return send(path, options);
+
+  const { accessToken, expiresAt } = getState();
+  if (!accessToken || expiresAt - Date.now() < 10_000) await refreshSession();
+
+  try {
+    return await send(path, { ...options, token: getState().accessToken });
+  } catch (error) {
+    if (!(error instanceof ApiError) || error.status !== 401) throw error;
+    await refreshSession();
+    return send(path, { ...options, token: getState().accessToken });
+  }
 }

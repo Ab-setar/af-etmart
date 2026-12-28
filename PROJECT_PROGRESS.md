@@ -130,3 +130,7 @@ Review and finalize the database schema
 - Frontend F1 done: client/ scaffold (Vite, React, Tailwind, router, TanStack Query), API client, home page with API status.
 - Next: F2 (login, register, token refresh, protected pages).
 - Render: API deployed but health check not yet confirmed; connect and verify after the frontend exists.
+
+## Update 2026-12-28
+- Frontend F2 done: register, login, logout, token refresh with tab lock (refresh token in localStorage, access token in memory), RequireAuth guard, account page.
+- Next: F3 (product list with search, filters and paging, product page, store page).
